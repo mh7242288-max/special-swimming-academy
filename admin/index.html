@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة الكابتن</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#49298e">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#49298e;color:#fff;font-family:system-ui,sans-serif;text-align:center}a{color:#fff;background:#2fd3e6;color:#1d1040;padding:12px 22px;border-radius:10px;text-decoration:none;margin-top:18px;font-weight:bold}</style>
+</head><body>
+<img src="icon-192.png" width="120" height="120" alt="">
+<p>جاري فتح لوحة الكابتن…</p>
+<a id="go" href="https://script.google.com/macros/s/AKfycbzxHbi10nJJp97bc3ZePaiuOVtvKH8swAPDVlZ9oxSMZoUWtb2wSPDSOeeLgkt1VirtOQ/exec">افتح اللوحة</a>
+<script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+if(!/[?&]stay=1/.test(location.search))setTimeout(function(){location.replace(document.getElementById('go').href)},300);
+</script>
+</body></html>
