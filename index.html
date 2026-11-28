@@ -75,7 +75,7 @@ function step2(){var f=S.f;
   dows.forEach(function(d){h+='<div class="day"><div class="dt">'+DN[d]+'</div><div class="times">';
    S.pats.filter(function(p){return p.dow===d}).forEach(function(p){var on=S.picks.some(function(x){return x.dow===p.dow&&x.start===p.start});h+='<button class="t'+(on?' on':'')+'" onclick="pick('+p.dow+',\''+p.start+'\')">'+timeL(p.start)+'</button>'});
    h+='</div></div>'})}
- if(S.picks.length===2){h+='<div class="form" id="confirm"><b>تأكيد الحجز</b><div class="box">'+S.picks.map(function(p){return 'كل '+DN[p.dow]+'، من '+timeL(p.start)+' إلى '+timeL(p.end)}).join('<br>')+'<br><span class="cap">بيتكرروا كل أسبوع، أول حصة '+dayL(S.picks[0].first<S.picks[1].first?S.picks[0].first:S.picks[1].first)+'.</span></div>'
+ if(S.picks.length===2){h+='<div class="form" id="confirm"><b>تأكيد الحجز</b>'
   +(S.msg?'<div class="box e">'+esc(S.msg)+'</div>':'')
   +'<button class="p" onclick="submitB()"'+(S.busy?' disabled':'')+'>'+(S.busy?'جاري الحجز…':'تأكيد الحجز')+'</button></div>'}
  return h}
