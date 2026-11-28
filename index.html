@@ -52,7 +52,7 @@ function step1(){var f=S.f;
  +'<label>ملاحظات (اختياري)</label><input id="f_note" maxlength="200" value="'+esc(f.note)+'">'
  +(S.msg?'<div class="box e">'+esc(S.msg)+'</div>':'')
  +'<button class="p" onclick="next()">التالي: اختار الميعاد</button><div class="cap">مفيش دفع على الصفحة.</div></div>';
- h+='<div style="margin:18px 0 0"><button class="s" style="width:100%;font-size:16px;padding:13px 18px;margin:0" onclick="openSub()">عندك اشتراك؟ اعرف حالة الاشتراك</button></div>';
+ h+='<div style="margin:18px 0 0"><button class="s" style="width:100%;font-size:16px;padding:13px 18px;margin:0" onclick="openSub()">اعرف حالة اشتراكك</button></div>';
  return h}
 function stepSub(){var f=S.f,s=S.sub;
  var h='<button class="lk" style="padding:0" onclick="closeSub()">&rarr; رجوع</button><h2>حالة الاشتراك</h2><p>اكتب اسم الطفل ورقم التليفون زي ما اتسجلوا عند الكابتن.</p><div class="form"><label>اسم الطفل</label><input id="f_child" maxlength="60" value="'+esc(f.child)+'"><label>رقم تليفون ولي الأمر</label><input id="f_phone" inputmode="tel" dir="ltr" style="text-align:right" maxlength="20" value="'+esc(f.phone)+'">';
