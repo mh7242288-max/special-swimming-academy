@@ -47,7 +47,7 @@ function draw(){keep();var a=document.getElementById('app');var scr=S.done?'done
 function anim(a,scr){if(LAST!==null&&LAST!==scr){window.scrollTo(0,0);a.classList.remove('sl','sr');void a.offsetWidth;a.classList.add((scr==='done'||(LAST===1&&scr!==1))?'sl':'sr')}LAST=scr}
 function step1(){var f=S.f;
  var h='<p>انضم لأكاديمية Special Swimming Academy: اكتب بيانات الطفل وبعدين اختار يومين في الأسبوع من المواعيد الفاضية.</p><div class="form"><b>بيانات الطفل</b>'
- +'<label>اسم الطفل</label><input id="f_child" maxlength="60" value="'+esc(f.child)+'">'
+ +'<label>اسم الطفل رباعيًا</label><input id="f_child" maxlength="60" placeholder="الاسم الأول واسم الأب والجد والعائلة" value="'+esc(f.child)+'">'
  +'<label>رقم تليفون ولي الأمر</label><input id="f_phone" inputmode="tel" dir="ltr" style="text-align:right" maxlength="20" autocomplete="tel" value="'+esc(f.phone)+'">'
  +'<label>سن الطفل</label><input id="f_age" inputmode="numeric" maxlength="2" style="max-width:120px" value="'+esc(f.age)+'">'
  +'<label>ملاحظات (اختياري)</label><input id="f_note" maxlength="200" value="'+esc(f.note)+'">'
@@ -80,6 +80,7 @@ function step2(){var f=S.f;
   +'<button class="p" onclick="submitB()"'+(S.busy?' disabled':'')+'>'+(S.busy?'جاري الحجز…':(S.extra?'تأكيد إضافة الأيام':'تأكيد الحجز'))+'</button></div>'}
  return h}
 function next(){keep();var f=S.f,age=Number(dg(f.age));
+ if(f.child.trim().split(/\s+/).filter(Boolean).length<4){S.msg='اكتب اسم الطفل رباعي (أربع أسماء على الأقل).';draw();return}
  if(!f.child.trim()||dg(f.phone).length<8||!age||age<1||age>99){S.msg=ERR.invalid;draw();return}
  S.msg='';S.step=2;S.picks=[];draw();window.scrollTo(0,0);if(!S.pats)load()}
 function ready(){return S.extra?S.picks.length>=1:S.picks.length===2}
