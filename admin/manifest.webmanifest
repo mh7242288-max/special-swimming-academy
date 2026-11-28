@@ -1,9 +1,9 @@
 {
-  "name": "لوحة الكابتن",
-  "short_name": "لوحة الكابتن",
+  "name": "Control Captain",
+  "short_name": "Control Captain",
   "description": "لوحة تحكم Special Swimming Academy",
-  "lang": "ar",
-  "dir": "rtl",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
