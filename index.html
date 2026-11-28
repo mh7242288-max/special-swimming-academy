@@ -42,7 +42,7 @@ function draw(){keep();var a=document.getElementById('app');var scr=S.done?'done
  if(S.done){var d=S.done;a.innerHTML='<h1>تم الحجز</h1><div class="box"><b>حجزك اتسجل</b><p>'+esc(d.child)+': '+dayL(d.date)+'، من '+timeL(d.start)+' إلى '+timeL(d.end)+'.</p><p>رقم الحجز: <bdi>'+esc(d.id)+'</bdi>. صوّر الشاشة دي للاحتفاظ بالتفاصيل. لو محتاج تغيّر الميعاد كلّم الكابتن مباشرة.</p></div><button class="s" onclick="again()">احجز ميعاد تاني</button>';anim(a,scr);return}
  var h='<h1>احجز واشترك معانا</h1><p class="sub">Special Swimming Academy</p>'+'';
  if(S.step===1)h+=step1();else if(S.step==='sub')h+=stepSub();else h+=step2();
- h+='<p class="foot">المواعيد بتوقيت القاهرة. الميعاد بيتحجز لطفل واحد.</p>'+(S.step===1?social():'');a.innerHTML=h;anim(a,scr)}
+ h+=(S.step===1?social():'');a.innerHTML=h;anim(a,scr)}
 function anim(a,scr){if(LAST!==null&&LAST!==scr){window.scrollTo(0,0);a.classList.remove('sl','sr');void a.offsetWidth;a.classList.add((scr==='done'||(LAST===1&&scr!==1))?'sl':'sr')}LAST=scr}
 function step1(){var f=S.f;
  var h='<p>انضم لأكاديمية Special Swimming Academy: اكتب بيانات الطفل وبعدين اختار ميعادك من المواعيد الفاضية.</p><div class="form"><b>بيانات الطفل</b>'
