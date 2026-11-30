@@ -145,6 +145,7 @@ function booked(j){var f=S.f,pats=j.patterns||S.picks.map(function(p){return{dow
  else{parentUpsert({child:f.child,phone:dg(f.phone)||f.phone,age:dg(f.age),branch:f.branch,series:j.series,patterns:pats,st:null});S.flash='تم تسجيل الحجز ✓'}
  S.done=null;S.picks=[];S.step=1;S.view='home';S.f={child:'',phone:S.parent?S.parent.phone:'',age:'',branch:'',note:''};draw();refreshHome()}
 function extraAt(i){var c=S.parent&&S.parent.children[i];if(!c)return;if(!c.series){S.flash='';S.msg='رقم الحجز مش متسجل. كلّم الكابتن.';draw();return}
+ S.f={child:c.child||'',phone:c.phone||(S.parent.phone||''),age:c.age||'',branch:c.branch||'',note:''};
  S.view='form';S.extra={series:c.series,used:c.patterns||[],ci:i};S.done=null;S.picks=[];S.msg='';S.step=2;S.pats=null;S.flash='';draw();window.scrollTo(0,0);load()}
 function forget(i){if(!S.parent)return;if(!confirm('تحذف الطفل ده من الجهاز؟'))return;S.parent.children.splice(i,1);
  if(!S.parent.children.length){S.parent=null;try{localStorage.removeItem(KEY)}catch(e){}}else{parentSave()}
