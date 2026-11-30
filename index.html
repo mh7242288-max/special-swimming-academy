@@ -66,7 +66,7 @@ function step1(){var f=S.f;
  +'<label>الفرع</label><select id="f_branch" style="width:100%"><option value=""'+(f.branch?'':' selected')+'>اختار الفرع</option><option value="فرع نادي الطالبية"'+(f.branch==='فرع نادي الطالبية'?' selected':'')+'>فرع نادي الطالبية</option><option value="فرع نادي الحضارات"'+(f.branch==='فرع نادي الحضارات'?' selected':'')+'>فرع نادي الحضارات</option></select>'
  +'<label>ملاحظات (اختياري)</label><input id="f_note" maxlength="200" value="'+esc(f.note)+'">'
  +(S.msg?'<div class="box e">'+esc(S.msg)+'</div>':'')
- +'<button class="p" onclick="next()">التالي: اختار الميعاد</button><div class="cap">الدفع بإنستا باي أو فودافون كاش بعد الحجز.</div></div>';
+ +'<button class="p" onclick="next()">التالي: اختار الميعاد</button></div>';
  h+='<div style="margin:18px 0 0"><button class="s" style="width:100%;font-size:16px;padding:13px 18px;margin:0" onclick="openSub()">اعرف حالة اشتراكك</button></div>'+(S.parent?'<div style="margin:10px 0 0"><button class="lk" onclick="goHome()">&rarr; رجوع لصفحتي</button></div>':'');
  return h}
 function stepSub(){var f=S.f,s=S.sub;
