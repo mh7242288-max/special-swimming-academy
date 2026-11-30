@@ -42,7 +42,8 @@ function keep(){['child','phone','age','branch','note'].forEach(function(k){var 
 function dots(){return '<div class="steps"><span class="'+(S.step===1?'on':'')+'">١. بيانات الطفل</span><span class="'+(S.step===2?'on':'')+'">٢. اختار الميعاد</span></div>'}
 function social(){return '<div class="soc"><a href="tel:+201063243554" aria-label="اتصال"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a><a href="https://wa.me/201115485340" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-4.8A9 9 0 1 1 8 19.4z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-1.9-1-.9.7a3.6 3.6 0 0 1-1.6-1.6l.7-.9-1-1.9z" fill="currentColor" stroke="none"/></svg></a><a href="https://www.facebook.com/share/1Fe4qB7EkP/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.2-2.5-.2-2.6 0-4.3 1.6-4.3 4.4v2.5H7.3v3.3h2.8V22z"/></svg></a><a href="https://www.instagram.com/specialswimmingacademy?lqvp=NGIzdGthYmY0czBt" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tiktok.com/@specialswimmingacademy" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2 4.2 5 4.5"/></svg></a></div>'}
 var LAST=null;
-function draw(){keep();var a=document.getElementById('app');var scr=S.done?'done':S.step;
+function draw(){keep();var a=document.getElementById('app');var scr=S.view==='home'?'home':(S.done?'done':S.step);
+ if(S.view==='home'){a.innerHTML=home();anim(a,scr);return}
  if(S.done){var d=S.done;a.innerHTML='<h1>تم الحجز</h1><div class="box"><b>حجزك اتسجل</b><p>'+esc(d.child)+':</p>'+d.patterns.map(function(p){return '<p>'+DN[p.dow]+' من '+timeL(p.start)+' إلى '+timeL(p.end)+'</p>'}).join('')+'<p>رقم الحجز: <bdi>'+esc(d.series)+'</bdi>. صوّر الشاشة دي للاحتفاظ بالتفاصيل. لو محتاج تغيّر الميعاد كلّم الكابتن مباشرة.</p></div><div class="row2"><button class="s" onclick="again()">سجّل طفل تاني</button> <button class="s" onclick="extra()">تكثيف أيام</button></div>';anim(a,scr);return}
  var h='<h1>احجز واشترك معانا</h1><p class="sub">Special Swimming Academy</p>'+'';
  if(S.step===1)h+=step1();else if(S.step==='sub')h+=stepSub();else h+=step2();
@@ -57,7 +58,7 @@ function step1(){var f=S.f;
  +'<label>ملاحظات (اختياري)</label><input id="f_note" maxlength="200" value="'+esc(f.note)+'">'
  +(S.msg?'<div class="box e">'+esc(S.msg)+'</div>':'')
  +'<button class="p" onclick="next()">التالي: اختار الميعاد</button><div class="cap">مفيش دفع على الصفحة.</div></div>';
- h+='<div style="margin:18px 0 0"><button class="s" style="width:100%;font-size:16px;padding:13px 18px;margin:0" onclick="openSub()">اعرف حالة اشتراكك</button></div>';
+ h+='<div style="margin:18px 0 0"><button class="s" style="width:100%;font-size:16px;padding:13px 18px;margin:0" onclick="openSub()">اعرف حالة اشتراكك</button></div>'+(S.parent?'<div style="margin:10px 0 0"><button class="lk" onclick="goHome()">&rarr; رجوع لصفحتي</button></div>':'');
  return h}
 function stepSub(){var f=S.f,s=S.sub;
  var h='<button class="lk" style="padding:0" onclick="closeSub()">&rarr; رجوع</button><h2>حالة الاشتراك</h2><p>اكتب اسم الطفل ورقم التليفون زي ما اتسجلوا عند الكابتن.</p><div class="form"><label>اسم الطفل</label><input id="f_child" maxlength="60" value="'+esc(f.child)+'"><label>رقم تليفون ولي الأمر</label><input id="f_phone" inputmode="tel" dir="ltr" style="text-align:right" maxlength="20" value="'+esc(f.phone)+'">';
@@ -92,18 +93,66 @@ function next(){keep();var f=S.f,age=Number(dg(f.age));
  S.msg='';S.step=2;S.picks=[];S.pats=null;draw();window.scrollTo(0,0);load()}
 function ready(){return S.extra?S.picks.length>=1:S.picks.length===2}
 function extra(){var d=S.done;S.extra={series:d.series,used:d.patterns,prev:d};S.done=null;S.picks=[];S.msg='';S.step=2;S.pats=null;draw();window.scrollTo(0,0);load()}
-function back(){keep();if(S.extra){S.done=S.extra.prev;S.extra=null;S.picks=[];S.msg='';draw();window.scrollTo(0,0);return}S.step=1;S.msg='';draw();window.scrollTo(0,0)}
+function back(){keep();if(S.extra){S.extra=null;S.picks=[];S.msg='';if(S.parent){S.view='home';S.step=1;draw();refreshHome();window.scrollTo(0,0);return}S.done=null;draw();window.scrollTo(0,0);return}S.step=1;S.msg='';draw();window.scrollTo(0,0)}
 function isTb(){return !S.extra&&S.f.branch==='فرع نادي الطالبية'}
 function pickTb(start){keep();var ps=S.pats.filter(function(x){return x.start===start});var on=S.picks.length&&S.picks.every(function(x){return x.start===start});S.picks=on?[]:ps.slice();S.msg='';draw();if(ready()){var c=document.getElementById('confirm');if(c)c.scrollIntoView({behavior:'smooth',block:'center'})}}
 function pick(dow,start){if(isTb()){pickTb(start);return}keep();var p=S.pats.filter(function(x){return x.dow===dow&&x.start===start})[0];if(!p)return;var same=S.picks.filter(function(x){return x.dow===dow&&x.start===start}).length;S.picks=S.picks.filter(function(x){return x.dow!==dow});if(!same){if(!S.extra&&S.picks.length>=2)S.picks.shift();S.picks.push(p)}S.msg='';draw();if(ready()){var c=document.getElementById('confirm');if(c)c.scrollIntoView({behavior:'smooth',block:'center'})}}
-function again(){S.extra=null;S.done=null;S.picks=[];S.step=1;S.f.note='';load()}
+function again(){S.extra=null;S.done=null;S.picks=[];S.step=1;S.view='form';S.flash='';S.f.note='';draw();load()}
 function submitB(){keep();if(S.busy||!ready())return;var f=S.f;
  S.busy=true;S.msg='';draw();
- fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({series:S.extra?S.extra.series:undefined,patterns:S.picks.map(function(p){return{dow:p.dow,start:p.start}}),age:dg(f.age),phone:f.phone,child:f.child,branch:f.branch,note:'['+f.branch+']'+(f.note?' '+f.note:'')})}).then(function(r){return r.json()}).then(function(j){S.busy=false;if(j.ok){S.done=j;S.extra=null;draw()}else{S.msg=ERR[j.error]||'حصلت مشكلة. جرّب تاني.';draw();if(j.error==='full'||j.error==='gone')load()}}).catch(function(){S.busy=false;S.msg='حصلت مشكلة في الاتصال. اتأكد من النت وجرّب تاني. لو الحجز اتسجل هتلاقيه في التأكيد.';draw()})}
+ fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({series:S.extra?S.extra.series:undefined,patterns:S.picks.map(function(p){return{dow:p.dow,start:p.start}}),age:dg(f.age),phone:f.phone,child:f.child,branch:f.branch,note:'['+f.branch+']'+(f.note?' '+f.note:'')})}).then(function(r){return r.json()}).then(function(j){S.busy=false;if(j.ok){booked(j)}else{S.msg=ERR[j.error]||'حصلت مشكلة. جرّب تاني.';draw();if(j.error==='full'||j.error==='gone')load()}}).catch(function(){S.busy=false;S.msg='حصلت مشكلة في الاتصال. اتأكد من النت وجرّب تاني. لو الحجز اتسجل هتلاقيه في التأكيد.';draw()})}
 function checkSub(){keep();var s=S.sub,f=S.f;if(s.busy)return;if(dg(f.phone).length<8||!f.child.trim()){s.err='اكتب اسم الطفل ورقم التليفون الأول.';s.res=null;draw();return}
  s.busy=true;s.err='';s.res=null;draw();
  fetch(API+'?action=status&phone='+encodeURIComponent(f.phone)+'&child='+encodeURIComponent(f.child)).then(function(r){return r.json()}).then(function(j){s.busy=false;if(!j.ok)s.err='اكتب اسم الطفل ورقم التليفون الأول.';else s.res=j;draw()}).catch(function(){s.busy=false;s.err='حصلت مشكلة في الاتصال. جرّب تاني.';draw()})}
-draw();load();
+
+var KEY='ssaParent',UPD=0;
+function parentLoad(){try{var j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.children&&j.children.length)return j}catch(e){}return null}
+function parentSave(){try{localStorage.setItem(KEY,JSON.stringify(S.parent))}catch(e){}}
+function parentUpsert(c){if(!S.parent)S.parent={phone:c.phone,children:[]};var P=S.parent;if(c.phone)P.phone=c.phone;
+ var o=P.children.filter(function(x){return dg(x.phone||'')===dg(c.phone||'')&&x.child===c.child})[0];
+ if(o){o.age=c.age;o.branch=c.branch;o.patterns=c.patterns;if(c.series)o.series=c.series;o.st=null}
+ else{P.children.push(c)}parentSave()}
+function updL(){if(!UPD)return '';return new Date(UPD).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})}
+function statusLine(c){if(c.st==null||c.st==='...')return '<span class="m">بنجيب حالة الاشتراك…</span>';
+ if(c.st==='err')return '<span class="m">مش قادرين نحدّث دلوقتي. دوس "تحديث البيانات".</span>';
+ if(c.st==='nf')return '<b>مش لاقيين اشتراك بالبيانات دي.</b> كلّم الكابتن.';
+ if(c.st==='active')return '<b>الاشتراك ساري</b> — باقي '+c.left+' من '+c.total+' حصة.';
+ if(c.st==='expired')return '<b>الاشتراك خلص</b> ('+c.total+' من '+c.total+'). كلّم الكابتن للتجديد.';
+ return '<b>لسه ما دفعش</b> — الحصص بتبدأ بعد ما الكابتن يسجل الدفع.'}
+function home(){var P=S.parent;
+ var h='<h1>صفحتك</h1><p class="sub">Special Swimming Academy</p>';
+ if(S.flash)h+='<div class="box"><b>'+esc(S.flash)+'</b></div>';
+ h+='<div class="box"><b>أهلاً بيك</b><br><bdi dir="ltr">'+esc(P.phone)+'</bdi>'+(updL()?'<br><span class="m">آخر تحديث: '+updL()+'</span>':'')+'</div>';
+ P.children.forEach(function(c,i){
+  h+='<div class="box"><b>'+esc(c.child)+'</b>'+(c.age?' · '+esc(c.age)+' سنة':'')+(c.branch?'<br><span class="m">'+esc(c.branch)+'</span>':'');
+  (c.patterns||[]).forEach(function(p){h+='<p>'+DN[p.dow]+' من '+timeL(p.start)+' إلى '+timeL(p.end)+'</p>'});
+  if(c.series)h+='<p class="m">رقم الحجز: <bdi>'+esc(c.series)+'</bdi></p>';
+  h+='<p>'+statusLine(c)+'</p>';
+  h+='<div class="row2"><button class="s" onclick="extraAt('+i+')">تكثيف أيام</button> <button class="s" onclick="forget('+i+')">حذف من الجهاز</button></div></div>'});
+ h+='<button class="p" onclick="refreshHome()">تحديث البيانات</button>';
+ h+='<p class="cap">الصفحة دي بتتحدّث كل مرة تفتح فيها التطبيق، ومش محتاج تكتب بياناتك تاني.</p>';
+ h+='<div class="row2"><button class="s" onclick="again()">سجّل طفل تاني</button> <button class="s" onclick="logout()">تسجيل خروج</button></div>';
+ return h}
+function refreshHome(){var P=S.parent;if(!P)return;P.children.forEach(function(c){if(c.st!=='active'&&c.st!=='expired'&&c.st!=='none'&&c.st!=='nf')c.st='...'});draw();
+ P.children.forEach(function(c,i){
+  fetch(API+'?action=status&phone='+encodeURIComponent(c.phone||P.phone)+'&child='+encodeURIComponent(c.child)).then(function(r){return r.json()}).then(function(j){
+   var ch=S.parent&&S.parent.children[i];if(!ch)return;
+   if(!j||!j.ok){ch.st='err'}else if(!j.found){ch.st='nf'}else{ch.st=j.state||'none';ch.left=j.left;ch.total=j.total;if(j.patterns&&j.patterns.length)ch.patterns=j.patterns}
+   UPD=Date.now();parentSave();draw()}).catch(function(){var ch=S.parent&&S.parent.children[i];if(ch)ch.st='err';draw()})})}
+function booked(j){var f=S.f,pats=j.patterns||S.picks.map(function(p){return{dow:p.dow,start:p.start,end:p.end}});
+ if(S.extra){var c=S.parent&&S.parent.children[S.extra.ci];if(c){c.patterns=(j.patterns&&j.patterns.length)?j.patterns:(c.patterns||[]).concat(S.picks.map(function(p){return{dow:p.dow,start:p.start,end:p.end}}));if(j.series)c.series=j.series;c.st=null;parentSave()}
+  S.extra=null;S.flash='تمت إضافة الأيام ✓'}
+ else{parentUpsert({child:f.child,phone:dg(f.phone)||f.phone,age:dg(f.age),branch:f.branch,series:j.series,patterns:pats,st:null});S.flash='تم تسجيل الحجز ✓'}
+ S.done=null;S.picks=[];S.step=1;S.view='home';S.f={child:'',phone:S.parent?S.parent.phone:'',age:'',branch:'',note:''};draw();refreshHome()}
+function extraAt(i){var c=S.parent&&S.parent.children[i];if(!c)return;if(!c.series){S.flash='';S.msg='رقم الحجز مش متسجل. كلّم الكابتن.';draw();return}
+ S.view='form';S.extra={series:c.series,used:c.patterns||[],ci:i};S.done=null;S.picks=[];S.msg='';S.step=2;S.pats=null;S.flash='';draw();window.scrollTo(0,0);load()}
+function forget(i){if(!S.parent)return;if(!confirm('تحذف الطفل ده من الجهاز؟'))return;S.parent.children.splice(i,1);
+ if(!S.parent.children.length){S.parent=null;try{localStorage.removeItem(KEY)}catch(e){}}else{parentSave()}
+ S.view=S.parent?'home':'form';S.flash='';draw();if(!S.parent)load()}
+function logout(){if(!confirm('تسجيل الخروج؟ هتكتب البيانات تاني في المرة الجاية.'))return;
+ S.parent=null;try{localStorage.removeItem(KEY)}catch(e){}S.view='form';S.flash='';S.step=1;S.f={child:'',phone:'',age:'',branch:'',note:''};draw();load()}
+function goHome(){S.view='home';S.extra=null;S.done=null;S.picks=[];S.msg='';S.step=1;draw();window.scrollTo(0,0);refreshHome()}
+S.parent=parentLoad();if(S.parent){S.view='home';if(S.parent.phone)S.f.phone=S.parent.phone;draw();refreshHome()}else{draw();load()}
 </script><script>
 (function(){var bar=document.getElementById('inst'),m=document.getElementById('instm'),b=document.getElementById('instb'),x=document.getElementById('instx'),dp=null;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
