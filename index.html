@@ -71,7 +71,7 @@ function stepSub(){var f=S.f,s=S.sub;
 function openSub(){keep();S.step='sub';S.sub.err='';S.sub.res=null;draw()}
 function closeSub(){keep();S.step=1;draw()}
 function step2(){var f=S.f;
- var h='<button class="lk" style="padding:0" onclick="back()">&rarr; رجوع</button><div class="box"><b>'+esc(f.child)+'</b> · '+esc(f.age)+' سنة · <bdi dir="ltr">'+esc(f.phone)+'</bdi></div>'+(S.extra?'<h2>تكثيف أيام</h2><p class="m" style="margin:0 0 4px">اختار ميعاد لكل يوم عايز تضيفه. الأيام اللي عندك بالفعل مش بتظهر، والمواعيد الجديدة بتتضاف على حجزك.</p><div class="box"><b>اخترت '+S.picks.length+'</b></div>':'<h2>اختار يومين في الأسبوع</h2><p class="m" style="margin:0 0 4px">اختار ميعاد لكل يوم من يومين مختلفين. الميعادين بيتكرروا كل أسبوع.</p><div class="box"><b>اخترت '+S.picks.length+' من 2</b></div>')+'';
+ var h='<button class="lk" style="padding:0" onclick="back()">&rarr; رجوع</button><div class="box"><b>'+esc(f.child)+'</b> · '+esc(f.age)+' سنة · <bdi dir="ltr">'+esc(f.phone)+'</bdi></div>'+(S.extra?'<h2>تكثيف أيام</h2><p class="m" style="margin:0 0 4px">اختار ميعاد لكل يوم عايز تضيفه. الأيام اللي عندك بالفعل مش بتظهر، والمواعيد الجديدة بتتضاف على حجزك.</p><div class="box"><b>اخترت '+S.picks.length+'</b></div>':'<h2>اختار يومين في الأسبوع</h2><p class="m" style="margin:0 0 4px">'+(isTb()?'فرع الطالبية: الميعاد ثابت في اليومين (الجمعة والسبت). اختار ٢ ل ٣ أو ٣ ل ٤ وهيتسجل في اليومين.':'اختار ميعاد لكل يوم من يومين مختلفين. الميعادين بيتكرروا كل أسبوع.')+'</p><div class="box"><b>اخترت '+S.picks.length+' من 2</b></div>')+'';
  if(S.pats===null&&!S.err)h+='<p>جاري تحميل المواعيد…</p>';
  if(S.err)h+='<div class="box e">'+esc(S.err)+'</div><button class="s" onclick="load()">حاول تاني</button>';
  if(S.pats&&!S.pats.length)h+='<div class="box w"><b>مفيش مواعيد فاضية دلوقتي</b><br>كلّم الكابتن عشان يفتح مواعيد جديدة.</div>';
@@ -91,7 +91,9 @@ function next(){keep();var f=S.f,age=Number(dg(f.age));
 function ready(){return S.extra?S.picks.length>=1:S.picks.length===2}
 function extra(){var d=S.done;S.extra={series:d.series,used:d.patterns,prev:d};S.done=null;S.picks=[];S.msg='';S.step=2;S.pats=null;draw();window.scrollTo(0,0);load()}
 function back(){keep();if(S.extra){S.done=S.extra.prev;S.extra=null;S.picks=[];S.msg='';draw();window.scrollTo(0,0);return}S.step=1;S.msg='';draw();window.scrollTo(0,0)}
-function pick(dow,start){keep();var p=S.pats.filter(function(x){return x.dow===dow&&x.start===start})[0];if(!p)return;var same=S.picks.filter(function(x){return x.dow===dow&&x.start===start}).length;S.picks=S.picks.filter(function(x){return x.dow!==dow});if(!same){if(!S.extra&&S.picks.length>=2)S.picks.shift();S.picks.push(p)}S.msg='';draw();if(ready()){var c=document.getElementById('confirm');if(c)c.scrollIntoView({behavior:'smooth',block:'center'})}}
+function isTb(){return !S.extra&&S.f.branch==='فرع نادي الطالبية'}
+function pickTb(start){keep();var ps=S.pats.filter(function(x){return x.start===start});var on=S.picks.length&&S.picks.every(function(x){return x.start===start});S.picks=on?[]:ps.slice();S.msg='';draw();if(ready()){var c=document.getElementById('confirm');if(c)c.scrollIntoView({behavior:'smooth',block:'center'})}}
+function pick(dow,start){if(isTb()){pickTb(start);return}keep();var p=S.pats.filter(function(x){return x.dow===dow&&x.start===start})[0];if(!p)return;var same=S.picks.filter(function(x){return x.dow===dow&&x.start===start}).length;S.picks=S.picks.filter(function(x){return x.dow!==dow});if(!same){if(!S.extra&&S.picks.length>=2)S.picks.shift();S.picks.push(p)}S.msg='';draw();if(ready()){var c=document.getElementById('confirm');if(c)c.scrollIntoView({behavior:'smooth',block:'center'})}}
 function again(){S.extra=null;S.done=null;S.picks=[];S.step=1;S.f.note='';load()}
 function submitB(){keep();if(S.busy||!ready())return;var f=S.f;
  S.busy=true;S.msg='';draw();
