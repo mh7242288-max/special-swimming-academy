@@ -32,6 +32,7 @@ hr{border:0;border-top:1px solid #e3dbf3;margin:26px 0 0}
 <div id="inst"><span id="instm"></span><button id="instb">ثبّت التطبيق</button><button id="instx" aria-label="إغلاق">✕</button></div>
 <script>
 var API='https://script.google.com/macros/s/AKfycbw82Qrdmy5TJMqLvtJrI9FgsDUC687cBeDKxkucVueg4IOvNGr9LnWuHRNXoNA4HphZ/exec';
+function pingVisit(){try{fetch(API+'?action=visit&page=parents').catch(function(){})}catch(e){}}
 var S={step:1,slots:null,pats:null,err:'',picks:[],more:false,busy:false,msg:'',done:null,subOpen:false,sub:{res:null,err:'',busy:false},f:{child:'',phone:'',age:'',branch:'',note:''}};
 var DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 var ERR={noseries:'مش لاقيين الحجز ده. كلّم الكابتن.',full:'واحد من الميعادين اتحجز قبل كده. اختار تاني.',gone:'واحد من الميعادين مش متاح دلوقتي. اختار تاني.',sameday:'اختار يومين مختلفين.',duplicate:'الطفل ده عنده حجز بالفعل. كلّم الكابتن لو عايز تغيّر.',invalid:'راجع البيانات: اسم الطفل ورقم التليفون والسن مطلوبين.'};
@@ -163,7 +164,7 @@ function forget(i){if(!S.parent)return;if(!confirm('تحذف الطفل ده م�
 function logout(){if(!confirm('تسجيل الخروج؟ هتكتب البيانات تاني في المرة الجاية.'))return;
  S.parent=null;try{localStorage.removeItem(KEY)}catch(e){}S.view='form';S.flash='';S.step=1;S.f={child:'',phone:'',age:'',branch:'',note:''};draw();load()}
 function goHome(){S.view='home';S.extra=null;S.done=null;S.picks=[];S.msg='';S.step=1;draw();window.scrollTo(0,0);refreshHome()}
-S.parent=parentLoad();if(S.parent){S.view='home';if(S.parent.phone)S.f.phone=S.parent.phone;draw();refreshHome()}else{draw();load()}
+pingVisit();S.parent=parentLoad();if(S.parent){S.view='home';if(S.parent.phone)S.f.phone=S.parent.phone;draw();refreshHome()}else{draw();load()}
 </script><script>
 (function(){var bar=document.getElementById('inst'),m=document.getElementById('instm'),b=document.getElementById('instb'),x=document.getElementById('instx'),dp=null;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
