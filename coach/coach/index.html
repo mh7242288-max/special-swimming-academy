@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#49298e"><link rel="icon" href="/admin/icon-192.png"><link rel="apple-touch-icon" href="/admin/icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="المدربين">
+<title>المدربين - Special Swimming Academy</title>
+<style>
+:root{--c:#4a2b8c;--cy:#22e5f0;--bg:#f7f5fc;--ink:#2a1a52}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.5}
+.top{background:var(--c);border-bottom:5px solid var(--cy);text-align:center;padding:8px 0}.top img{height:110px;max-width:100%}
+main{max-width:560px;margin:auto;padding:16px 16px 60px}
+h1{font-size:24px;margin:14px 0 4px}.sub{color:#6b5a93;margin:0 0 6px}
+.card{background:#fff;border:1px solid #e3dcf2;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 1px 4px #4a2b8c11}
+.t{font-weight:700;font-size:18px}.m{color:#6b5a93;font-size:14px}
+label{display:block;margin:12px 0 4px;font-size:15px}
+input{font:inherit;width:100%;padding:12px;border:1px solid #c9bde6;border-radius:10px;background:#fff;color:var(--ink)}
+button{font:inherit;cursor:pointer}
+.p{background:var(--c);color:#fff;border:0;border-radius:10px;padding:13px 20px;width:100%;margin-top:14px;font-weight:700;font-size:17px}.p:disabled{opacity:.6}
+.row2{display:flex;gap:8px}.row2>div{flex:1}
+.br{display:flex;gap:8px;margin-top:4px}
+.br button{flex:1;border:1px solid #c9bde6;background:#fff;color:var(--ink);padding:11px 8px;border-radius:10px;font-weight:600}
+.br button.on{background:var(--c);color:#fff;border-color:var(--c)}
+.big{font-size:34px;font-weight:800;color:var(--c)}
+.bline{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f0ebfa;font-size:15px}
+.bline:last-child{border-bottom:0}
+.msg{border-radius:10px;padding:11px 14px;margin-top:12px;display:none;font-weight:600}
+.msg.ok{background:#e5f9ec;color:#146c2e;display:block}.msg.err{background:#fdeaea;color:#a32121;display:block}
+.s{background:#fff;color:var(--c);border:1px solid var(--c);border-radius:10px;padding:10px 18px;margin-top:10px;width:100%}
+.link{background:none;border:0;color:#6b5a93;text-decoration:underline;font-size:14px;margin-top:14px}
+</style></head><body>
+<div class="top"><img alt="Special Swimming Academy" src="/admin/icon-192.png"></div>
+<main>
+<div id="login" style="display:none">
+<h1>تسجيل المدربين</h1>
+<p class="sub">سجّل اسمك مرة واحدة، وهيفضل محفوظ على الجهاز ده.</p>
+<div class="card">
+<label for="nm">اسم المدرب</label>
+<input id="nm" autocomplete="name" placeholder="اكتب اسمك">
+<button class="p" id="go">دخول</button>
+<div class="msg err" id="lerr"></div>
+</div>
+</div>
+<div id="app" style="display:none">
+<h1 id="hi"></h1>
+<div class="card">
+<div class="t">سجّل حصة</div>
+<label for="dt">التاريخ</label>
+<input id="dt" type="date">
+<label>الفرع</label>
+<div class="br"><button type="button" id="bT" class="on">نادي الطالبية</button><button type="button" id="bH">نادي الحضارات</button></div>
+<div class="row2">
+<div><label for="fr">من الساعة</label><input id="fr" type="time" value="17:00"></div>
+<div><label for="to">لحد الساعة</label><input id="to" type="time" value="18:00"></div>
+</div>
+<button class="p" id="save">سجّل الحصة</button>
+<div class="msg" id="msg"></div>
+</div>
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center"><div class="t">ساعاتك الشهر ده</div><button class="s" style="width:auto;margin:0;padding:7px 14px" id="ref">تحديث</button></div>
+<div id="tot" style="text-align:center;margin:10px 0 4px"><span class="big" id="totN">-</span> <span class="m">ساعة</span></div>
+<div id="per"></div>
+<div id="list"></div>
+</div>
+<button class="link" id="sw">مش أنت؟ غيّر الاسم</button>
+</div>
+</main>
+<script>
+var API='https://script.google.com/macros/s/AKfycbw82Qrdmy5TJMqLvtJrI9FgsDUC687cBeDKxkucVueg4IOvNGr9LnWuHRNXoNA4HphZ/exec';
+var BR={bT:'طالبية',bH:'حضارات'},branch='طالبية';
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function t12(t){if(!t)return '';var p=String(t).split(':'),h=+p[0],m=p[1]||'00';return (h%12||12)+':'+m+' '+(h>=12?'م':'ص')}
+function cairoToday(){try{return new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})}catch(e){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}}
+function getName(){try{return localStorage.getItem('coach_name')||''}catch(e){return ''}}
+function setName(n){try{localStorage.setItem('coach_name',n)}catch(e){}}
+function msg(t,ok){var m=$('#msg');m.textContent=t;m.className='msg '+(ok?'ok':'err')}
+function show(){var n=getName();$('#login').style.display=n?'none':'block';$('#app').style.display=n?'block':'none';if(n){$('#hi').textContent='أهلًا يا كابتن '+n;$('#dt').value=cairoToday();loadMine()}}
+$('#go').onclick=function(){var v=$('#nm').value.replace(/\s+/g,' ').trim();if(v.length<2){var e=$('#lerr');e.textContent='اكتب اسمك الأول';e.className='msg err';return}$('#lerr').className='msg';setName(v);show()};
+Object.keys(BR).forEach(function(id){document.getElementById(id).onclick=function(){branch=BR[id];$('#bT').className=id==='bT'?'on':'';$('#bH').className=id==='bH'?'on':''}});
+$('#save').onclick=function(){
+  var d=$('#dt').value,f=$('#fr').value,t=$('#to').value;
+  if(!d||!f||!t){msg('كمّل التاريخ والوقت',false);return}
+  if(t<=f){msg('وقت النهاية لازم يكون بعد البداية',false);return}
+  var btn=$('#save');btn.disabled=true;
+  var u=API+'?action=coachlog&name='+encodeURIComponent(getName())+'&branch='+encodeURIComponent(branch)+'&date='+d+'&from='+f+'&to='+t;
+  fetch(u).then(function(r){return r.json()}).then(function(j){
+    btn.disabled=false;
+    if(j&&j.ok){msg('اتسجلت: '+j.hours+' ساعة · إجمالي الشهر '+j.total+' ساعة',true);loadMine()}
+    else msg('حصل خطأ، جرب تاني',false);
+  }).catch(function(){btn.disabled=false;msg('مفيش نت؟ جرب تاني',false)});
+};
+function loadMine(){
+  fetch(API+'?action=coachmine&name='+encodeURIComponent(getName())).then(function(r){return r.json()}).then(function(j){
+    if(!j||!j.ok)return;
+    $('#totN').textContent=j.total;
+    var per='';Object.keys(j.byBranch||{}).forEach(function(b){per+='<div class="bline"><span>'+esc(b)+'</span><b>'+j.byBranch[b]+' ساعة</b></div>'});
+    $('#per').innerHTML=per;
+    var l='';
+    (j.entries||[]).forEach(function(e){l+='<div class="bline"><span>'+esc(e.date)+' · '+esc(e.branch)+(e.from?' · '+t12(e.from)+' - '+t12(e.to):'')+'</span><b>'+e.hours+' س</b></div>'});
+    $('#list').innerHTML=l?'<div class="m" style="margin-top:10px">آخر الحصص:</div>'+l:'';
+  }).catch(function(){});
+}
+$('#ref').onclick=loadMine;
+$('#sw').onclick=function(){try{localStorage.removeItem('coach_name')}catch(e){}show()};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+show();
+</script>
+</body></html>
