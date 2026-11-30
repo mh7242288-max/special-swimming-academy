@@ -30,12 +30,15 @@ button{font:inherit;cursor:pointer}
 <div class="top"><img alt="Special Swimming Academy" src="/admin/icon-192.png"></div>
 <main>
 <div id="login" style="display:none">
-<h1>تسجيل المدربين</h1>
-<p class="sub">سجّل اسمك مرة واحدة، وهيفضل محفوظ على الجهاز ده.</p>
+<h1>دخول المدربين</h1>
+<p class="sub">ادخل باسمك وكلمة السر. لو أول مرة اضغط "حساب جديد" واختار كلمة سر. هتفضل مسجّل دخول على الجهاز ده.</p>
 <div class="card">
 <label for="nm">اسم المدرب</label>
-<input id="nm" autocomplete="name" placeholder="اكتب اسمك">
+<input id="nm" autocomplete="username" placeholder="اكتب اسمك">
+<label for="pw">كلمة السر</label>
+<input id="pw" type="password" autocomplete="current-password" placeholder="كلمة السر (4 حروف أو أكتر)">
 <button class="p" id="go">دخول</button>
+<button class="s" id="reg">حساب جديد</button>
 <div class="msg err" id="lerr"></div>
 </div>
 </div>
@@ -60,7 +63,7 @@ button{font:inherit;cursor:pointer}
 <div id="per"></div>
 <div id="list"></div>
 </div>
-<button class="link" id="sw">مش أنت؟ غيّر الاسم</button>
+<button class="link" id="sw">تسجيل الخروج</button>
 </div>
 </main>
 <script>
@@ -71,25 +74,44 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function t12(t){if(!t)return '';var p=String(t).split(':'),h=+p[0],m=p[1]||'00';return (h%12||12)+':'+m+' '+(h>=12?'م':'ص')}
 function cairoToday(){try{return new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})}catch(e){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}}
 function getName(){try{return localStorage.getItem('coach_name')||''}catch(e){return ''}}
-function setName(n){try{localStorage.setItem('coach_name',n)}catch(e){}}
+function getTok(){try{return localStorage.getItem('coach_token')||''}catch(e){return ''}}
+function setAuth(n,t){try{localStorage.setItem('coach_name',n);localStorage.setItem('coach_token',t)}catch(e){}}
+function clearAuth(){try{localStorage.removeItem('coach_name');localStorage.removeItem('coach_token')}catch(e){}}
+function post(o){o.coach=1;return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()})}
+function lerr(t){var e=$('#lerr');e.textContent=t;e.className='msg err'}
 function msg(t,ok){var m=$('#msg');m.textContent=t;m.className='msg '+(ok?'ok':'err')}
-function show(){var n=getName();$('#login').style.display=n?'none':'block';$('#app').style.display=n?'block':'none';if(n){$('#hi').textContent='أهلًا يا كابتن '+n;$('#dt').value=cairoToday();loadMine()}}
-$('#go').onclick=function(){var v=$('#nm').value.replace(/\s+/g,' ').trim();if(v.length<2){var e=$('#lerr');e.textContent='اكتب اسمك الأول';e.className='msg err';return}$('#lerr').className='msg';setName(v);show()};
+function show(){var n=getName(),ok=n&&getTok();$('#login').style.display=ok?'none':'block';$('#app').style.display=ok?'block':'none';if(ok){$('#hi').textContent='أهلًا يا كابتن '+n;$('#dt').value=cairoToday();loadMine()}}
+var ERR={exists:'الاسم ده متسجل قبل كده. اضغط "دخول" واكتب كلمة السر.',weak:'كلمة السر لازم تكون 4 حروف أو أكتر',nouser:'مفيش حساب بالاسم ده. اضغط "حساب جديد".',wrong:'كلمة السر غلط',locked:'محاولات كتير غلط. جرب بعد 10 دقايق.',invalid:'اكتب اسمك الأول'};
+function auth(op){
+  var v=$('#nm').value.replace(/\s+/g,' ').trim(),p=$('#pw').value;
+  if(v.length<2){lerr(ERR.invalid);return}
+  if(!p){lerr('اكتب كلمة السر');return}
+  $('#lerr').className='msg';$('#go').disabled=$('#reg').disabled=true;
+  post({op:op,name:v,password:p}).then(function(j){
+    $('#go').disabled=$('#reg').disabled=false;
+    if(j&&j.ok){$('#pw').value='';setAuth(j.name,j.token);show()}
+    else lerr(ERR[j&&j.error]||'حصل خطأ، جرب تاني');
+  }).catch(function(){$('#go').disabled=$('#reg').disabled=false;lerr('مفيش نت؟ جرب تاني')});
+}
+$('#go').onclick=function(){auth('login')};
+$('#reg').onclick=function(){auth('register')};
+$('#pw').onkeydown=function(e){if(e.key==='Enter')auth('login')};
 Object.keys(BR).forEach(function(id){document.getElementById(id).onclick=function(){branch=BR[id];$('#bT').className=id==='bT'?'on':'';$('#bH').className=id==='bH'?'on':''}});
 $('#save').onclick=function(){
   var d=$('#dt').value,f=$('#fr').value,t=$('#to').value;
   if(!d||!f||!t){msg('كمّل التاريخ والوقت',false);return}
   if(t<=f){msg('وقت النهاية لازم يكون بعد البداية',false);return}
   var btn=$('#save');btn.disabled=true;
-  var u=API+'?action=coachlog&name='+encodeURIComponent(getName())+'&branch='+encodeURIComponent(branch)+'&date='+d+'&from='+f+'&to='+t;
-  fetch(u).then(function(r){return r.json()}).then(function(j){
+  post({op:'log',name:getName(),token:getTok(),branch:branch,date:d,from:f,to:t}).then(function(j){
     btn.disabled=false;
     if(j&&j.ok){msg('اتسجلت: '+j.hours+' ساعة · إجمالي الشهر '+j.total+' ساعة',true);loadMine()}
+    else if(j&&j.error==='auth'){clearAuth();show()}
     else msg('حصل خطأ، جرب تاني',false);
   }).catch(function(){btn.disabled=false;msg('مفيش نت؟ جرب تاني',false)});
 };
 function loadMine(){
-  fetch(API+'?action=coachmine&name='+encodeURIComponent(getName())).then(function(r){return r.json()}).then(function(j){
+  post({op:'mine',name:getName(),token:getTok()}).then(function(j){
+    if(j&&j.error==='auth'){clearAuth();show();return}
     if(!j||!j.ok)return;
     $('#totN').textContent=j.total;
     var per='';Object.keys(j.byBranch||{}).forEach(function(b){per+='<div class="bline"><span>'+esc(b)+'</span><b>'+j.byBranch[b]+' ساعة</b></div>'});
@@ -100,7 +122,7 @@ function loadMine(){
   }).catch(function(){});
 }
 $('#ref').onclick=loadMine;
-$('#sw').onclick=function(){try{localStorage.removeItem('coach_name')}catch(e){}show()};
+$('#sw').onclick=function(){clearAuth();show()};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 show();
 </script>
