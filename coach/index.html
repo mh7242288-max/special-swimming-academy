@@ -31,10 +31,10 @@ button{font:inherit;cursor:pointer}
 <main>
 <div id="login" style="display:none">
 <h1>دخول المدربين</h1>
-<p class="sub">ادخل باسمك وكلمة السر. لو أول مرة اضغط "حساب جديد" واختار كلمة سر. هتفضل مسجّل دخول على الجهاز ده.</p>
+<p class="sub">ادخل باسمك وكلمة السر. لو أول مرة اضغط "حساب جديد" واختار كلمة سر. لازم الاسم يكون ثلاثي. هتفضل مسجّل دخول على الجهاز ده.</p>
 <div class="card">
 <label for="nm">اسم المدرب</label>
-<input id="nm" autocomplete="username" placeholder="اكتب اسمك">
+<input id="nm" autocomplete="username" placeholder="اكتب اسمك ثلاثي">
 <label for="pw">كلمة السر</label>
 <input id="pw" type="password" autocomplete="current-password" placeholder="كلمة السر (4 حروف أو أكتر)">
 <button class="p" id="go">دخول</button>
@@ -81,7 +81,7 @@ function post(o){o.coach=1;return fetch(API,{method:'POST',headers:{'Content-Typ
 function lerr(t){var e=$('#lerr');e.textContent=t;e.className='msg err'}
 function msg(t,ok){var m=$('#msg');m.textContent=t;m.className='msg '+(ok?'ok':'err')}
 function show(){var n=getName(),ok=n&&getTok();$('#login').style.display=ok?'none':'block';$('#app').style.display=ok?'block':'none';if(ok){$('#hi').textContent='أهلًا يا كابتن '+n;$('#dt').value=cairoToday();loadMine()}}
-var ERR={exists:'الاسم ده متسجل قبل كده. اضغط "دخول" واكتب كلمة السر.',weak:'كلمة السر لازم تكون 4 حروف أو أكتر',nouser:'مفيش حساب بالاسم ده. اضغط "حساب جديد".',wrong:'كلمة السر غلط',locked:'محاولات كتير غلط. جرب بعد 10 دقايق.',invalid:'اكتب اسمك الأول'};
+var ERR={exists:'الاسم ده متسجل قبل كده. اضغط "دخول" واكتب كلمة السر.',weak:'كلمة السر لازم تكون 4 حروف أو أكتر',nouser:'مفيش حساب بالاسم ده. اضغط "حساب جديد".',wrong:'كلمة السر غلط',locked:'محاولات كتير غلط. جرب بعد 10 دقايق.',invalid:'اكتب اسمك الأول',fullname:'لازم تكتب اسمك ثلاثي (الاسم الأول والأب والجد)'};
 function auth(op){
   var v=$('#nm').value.replace(/\s+/g,' ').trim(),p=$('#pw').value;
   if(v.length<2){lerr(ERR.invalid);return}
@@ -94,7 +94,7 @@ function auth(op){
   }).catch(function(){$('#go').disabled=$('#reg').disabled=false;lerr('مفيش نت؟ جرب تاني')});
 }
 $('#go').onclick=function(){auth('login')};
-$('#reg').onclick=function(){auth('register')};
+$('#reg').onclick=function(){var v=$('#nm').value.replace(/\s+/g,' ').trim();if(v.split(' ').filter(Boolean).length<3){lerr(ERR.fullname);return}auth('register')};
 $('#pw').onkeydown=function(e){if(e.key==='Enter')auth('login')};
 Object.keys(BR).forEach(function(id){document.getElementById(id).onclick=function(){branch=BR[id];$('#bT').className=id==='bT'?'on':'';$('#bH').className=id==='bH'?'on':''}});
 $('#save').onclick=function(){
@@ -127,3 +127,4 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 show();
 </script>
 </body></html>
+
